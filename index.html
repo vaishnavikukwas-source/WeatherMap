@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>District Weather</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #87CEEB;
+            color: white;
+            margin-top: 80px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Current Temperature</h1>
+
+<input type="text" id="city" placeholder="Enter District Name">
+<button onclick="getWeather()">Check Weather</button>
+
+<div id="result"></div>
+
+<script>
+const apiKey = "YOUR_API_KEY";
+
+function getWeather() {
+    const city = document.getElementById("city").value;
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city},IN&appid=${apiKey}&units=metric`)
+    .then(response => response.json())
+    .then(data => {
+        if (data.cod == 200) {
+            document.getElementById("result").innerHTML =
+                `<h2>${data.name}</h2>
+                 <p>🌡 Temperature: ${data.main.temp} °C</p>
+                 <p>☁ Weather: ${data.weather[0].description}</p>`;
+        } else {
+            document.getElementById("result").innerHTML = "District not found!";
+        }
+    })
+    .catch(() => {
+        document.getElementById("result").innerHTML = "Error loading weather.";
+    });
+}
+</script>
+
+</body>
+</html>
